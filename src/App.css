@@ -251,6 +251,7 @@ body {
   display: flex;
   flex-direction: column;
   gap: 10px;
+  overflow: hidden;
 }
 
 .parameter-control label {
@@ -263,10 +264,12 @@ body {
   display: flex;
   align-items: center;
   gap: 15px;
+  min-width: 0;
 }
 
 .control-row input[type='range'] {
   flex: 1;
+  min-width: 0;
   height: 6px;
   -webkit-appearance: none;
   background: var(--border-color);

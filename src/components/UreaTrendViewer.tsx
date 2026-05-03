@@ -21,7 +21,7 @@ function UreaTrendViewer(props: UreaTrendViewerProps) {
   
   let ureaChartRef: HTMLCanvasElement | undefined;
   let ureaChart: Chart | undefined;
-  let kineticsEngine: UreaKineticsEngine;
+  let kineticsEngine: UreaKineticsEngine | undefined;
   let intervalId: number;
 
   onMount(() => {
@@ -133,6 +133,7 @@ function UreaTrendViewer(props: UreaTrendViewerProps) {
 
   const startMonitoring = () => {
     intervalId = window.setInterval(() => {
+      if (!kineticsEngine) return;
       const elapsed = kineticsEngine.getElapsedMinutes();
       setElapsedTime(elapsed);
       
@@ -242,7 +243,7 @@ function UreaTrendViewer(props: UreaTrendViewerProps) {
         <div class="stat-card">
           <div class="stat-label">预计结束值</div>
           <div class="stat-value large">
-            {kineticsEngine!.getProjectedEndUrea().toFixed(1)}
+            {kineticsEngine ? kineticsEngine.getProjectedEndUrea().toFixed(1) : '-'}
           </div>
           <div class="stat-unit">mg/dL</div>
           <div class="stat-subtext">
